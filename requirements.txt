@@ -1,0 +1,5 @@
+PySide6-Essentials>=6.8
+pyqtgraph>=0.13.7
+qtawesome>=1.4
+numpy>=1.26
+pyserial>=3.5

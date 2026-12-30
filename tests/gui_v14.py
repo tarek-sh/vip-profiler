@@ -204,5 +204,18 @@ d = RecoverDialog(w, item); d.show(); pump(0.2); QTest.keyClick(d.tree, Qt.Key_R
 said = []
 QMessageBox.question = staticmethod(lambda *a, **k: (said.append(a[2]), a[4])[1])
 d = RecoverDialog(w, item); d.show(); d.delete.click(); pump(0.1); ok("Delete asks first, and the default is No", said and d.action is None and d.isVisible(), said[-1]); d.close()
+# ---- 11 name and logo of the author (1.4.1)
+from vipprofiler.dialogs import AboutDialog, LicensesDialog
+from PySide6.QtWidgets import QLabel, QPlainTextEdit
+d = AboutDialog(w); d.show(); pump(0.2); t = " ".join(x.text() for x in d.findChildren(QLabel))
+ok("About shows the author, links, licence and logo", "Tarek Sharbo" in t and "github.com/tarek-sh" in t and "MIT" in t
+   and not d.logo.pixmap().isNull() and d.logo.pixmap().deviceIndependentSize().width() >= 160)
+if SHOTS: d.grab().save(os.path.join(SHOTS, "v14_about.png"))
+d.close()
+d = LicensesDialog(w); ok("MIT licence of the program is in Help > Licences", "Copyright (c) 2026 Tarek Sharbo" in d.findChild(QPlainTextEdit).toPlainText()); d.close()
+ok("logo is not shown while a board or recording is open", not w.plot.credit.isVisible())
+w.disconnect_device(); w.new_session(); pump(0.3)
+ok("logo on the empty start screen", w.plot.credit.isVisible() and w.plot.rect().contains(w.plot.credit.geometry()) and not w.plot.credit.geometry().intersects(w.plot.hint.geometry())); shot("v14_start")
+w.connect_device(DEMO, ""); pump(1.2); ok("it disappears when a board is connected", not w.plot.credit.isVisible())
 print("V1.4 OK")
 os._exit(0)

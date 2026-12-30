@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@font-face { font-family: Poppins; font-weight: 400; font-display: swap; src: url(fonts/poppins-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 500; font-display: swap; src: url(fonts/poppins-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: Poppins; font-weight: 700; font-display: swap; src: url(fonts/poppins-latin-700-normal.woff2) format("woff2"); }
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+  body { @apply font-sans text-body antialiased; }
+  h1, h2, h3 { @apply text-ink font-bold tracking-tight; text-wrap: balance; }
+  :focus-visible { outline: 3px solid #0b0b0b; outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: #FEC401; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+}
+@layer components {
+  .btn { @apply inline-flex items-center justify-center min-h-[52px] px-6 py-3 text-base font-medium text-center rounded-lg; }
+  .btn-black { @apply bg-black text-white hover:bg-[#2a2a2a]; }
+  .btn-line { @apply border-2 border-black text-black hover:bg-black hover:text-white; }
+  .shot { @apply block overflow-hidden rounded-lg bg-app; box-shadow: 0 18px 40px -18px rgba(0,0,0,.45); }
+  .shot img { @apply block w-full h-auto; }
+  .tick { @apply flex gap-3; }
+  .tick svg { @apply flex-shrink-0 w-6 h-6 mt-0.5; }
+  .chan[aria-pressed="true"] { background: rgba(255,255,255,.15); color: #fff; }
+  summary { list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  details[open] summary svg { transform: rotate(180deg); }
+}

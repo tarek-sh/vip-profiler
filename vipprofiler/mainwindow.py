@@ -13,11 +13,11 @@ from PySide6.QtWidgets import (QApplication, QButtonGroup, QFileDialog, QHBoxLay
                                QMainWindow, QMenu, QMessageBox, QProgressDialog, QPushButton,
                                QSplitter, QVBoxLayout, QWidget)
 
-from . import __version__ as VERSION
+from . import WEBSITE, __version__ as VERSION
 from . import fmt
 from . import theme as T
 from .acquisition import DEMO, Acquisition, default_channel, is_measurement, list_ports
-from .dialogs import (ChannelDialog, ExportDialog, FirmwareDialog, HelpDialog, LicensesDialog,
+from .dialogs import (AboutDialog, ChannelDialog, ExportDialog, FirmwareDialog, HelpDialog, LicensesDialog,
                       PowerDialog, RecoverDialog, StartDialog)
 from .panels import BottomBar, Card, LeftPanel, LogDrawer, RightDock, StatsBar, link
 from .plots import PlotArea
@@ -132,6 +132,9 @@ class MainWindow(QMainWindow):
         self._log_file = None
         if not auto:
             QTimer.singleShot(400, self._after_start)
+
+    def about(self):
+        AboutDialog(self).exec()
 
     def _after_start(self):
         self.check_recovery()
@@ -359,9 +362,8 @@ class MainWindow(QMainWindow):
         act(m, "Show tour", self.start_tour)
         act(m, "Open data folder", lambda: QDesktopServices.openUrl(QUrl.fromLocalFile(self.root())))
         act(m, "Licences", lambda: LicensesDialog(self).exec())
-        act(m, f"About {APP}", lambda: QMessageBox.about(
-            self, APP, f"<b>{APP} {VERSION}</b><br>Voltage, current and power logger.<br><br>"
-                       f"Python {sys.version.split()[0]} · PySide6 · pyqtgraph · pyserial · QtAwesome (Phosphor icons)"))
+        act(m, "Website", lambda: QDesktopServices.openUrl(QUrl(WEBSITE)))
+        act(m, f"About {APP}", self.about)
 
     def _shortcuts(self):
         def sc(key, fn):

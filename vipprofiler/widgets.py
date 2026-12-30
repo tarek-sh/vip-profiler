@@ -1,7 +1,9 @@
 """Small reusable widgets: switch, section header, stepped slider, icon helpers."""
+import os
+
 import qtawesome as qta
 from PySide6.QtCore import QEvent, QObject, QPropertyAnimation, QRectF, QSize, Qt, Signal, Property
-from PySide6.QtGui import QColor, QPainter, QPen
+from PySide6.QtGui import QColor, QPainter, QPen, QPixmap
 from PySide6.QtWidgets import (QAbstractButton, QAbstractSlider, QAbstractSpinBox, QComboBox, QFrame,
                                QHBoxLayout, QLabel, QPushButton, QScrollBar, QSizePolicy, QSlider,
                                QToolButton, QVBoxLayout, QWidget)
@@ -25,6 +27,19 @@ class _WheelGuard(QObject):
 
 
 _guard = _WheelGuard()
+
+
+def author_logo(width=180):
+    """The logo of the author, for dark backgrounds (its smallest allowed width is 160 px)."""
+    lab = QLabel()
+    lab.setAttribute(Qt.WA_TranslucentBackground)
+    pm = QPixmap(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "author_logo.png"))
+    if not pm.isNull():
+        k = lab.devicePixelRatioF() if lab.devicePixelRatioF() > 1 else 2.0
+        pm = pm.scaledToWidth(int(width * k), Qt.SmoothTransformation)
+        pm.setDevicePixelRatio(k)
+        lab.setPixmap(pm)
+    return lab
 
 
 def discard(w, delete=True):

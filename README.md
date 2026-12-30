@@ -1,5 +1,7 @@
 # VIP Profiler
 
+**Website: https://tarek-sh.github.io/vip-profiler/** · Created by [Tarek Sharbo](https://github.com/tarek-sh) · MIT licence
+
 Free Windows program to log **voltage, current and power** from any board on a COM port
 (Arduino, STM32, ESP32, any USB-serial device), for minutes, days or months.
 
@@ -23,8 +25,8 @@ and they decide the accuracy.
 
 ## Start: portable program (no installation, no Python)
 
-1. Download **VIP_Profiler_1.4_Portable.zip** from the **Releases** page, extract it, and double-click
-   **VIP_Profiler_1.4_Portable.exe**. Windows 10 or 11, 64-bit.
+1. Download **VIP_Profiler_1.4.1_Portable.zip** from the [Releases](https://github.com/tarek-sh/vip-profiler/releases) page, extract it, and double-click
+   **VIP_Profiler_1.4.1_Portable.exe**. Windows 10 or 11, 64-bit.
 2. **SELECT DEVICE** → choose the COM port (or *Demo signal* to try it without hardware).
 3. Choose the sampling rate and duration, then press **Start** (or Ctrl+R).
 
@@ -133,7 +135,7 @@ See `examples/arduino_vi/arduino_vi.ino`.
 ## Start logging automatically (after a PC restart)
 
 ```
-VIP_Profiler_1.4_Portable.exe --port COM7 --baud 115200 --record
+VIP_Profiler_1.4.1_Portable.exe --port COM7 --baud 115200 --record
 ```
 Connects, waits for the first data line and records with the last used settings.
 Put a shortcut with these arguments in the Windows Startup folder (Win+R, `shell:startup`) and the log
@@ -166,6 +168,10 @@ continues after a restart. Recordings from before the restart: File → Recover 
 
 ## Changes
 
+**1.4.1**
+- Name and logo of the author, and the MIT licence (Help → About, Help → Licences, start screen, file details)
+- New: Help → Website
+
 **1.4**
 - Fixed: scrolling the side panel with the mouse wheel could change settings by accident (for example the time source,
   and then the voltage trace disappeared). The wheel now only scrolls. Wrong settings from 1.3 are repaired once.
@@ -188,9 +194,13 @@ Python · PySide6 (Qt, LGPL) · pyqtgraph (MIT) · pyserial (BSD) · QtAwesome w
 automatic start, and the full window with a simulated board). They need Linux because they use pseudo serial
 ports. `test_store`, `test_render`, `gui_run`, `gui_long`, `gui_full` and `gui_v14` also run on Windows.
 
-## Licences of the parts
+## Licence
 
-See **Help → Licences** or `vipprofiler/assets/LICENSES.txt`. If you give the program to other people, keep that
+VIP Profiler is open source under the [MIT licence](LICENSE). © 2026 Tarek Sharbo. You can use it, change it and share
+it, also in a company. Keep the copyright line and the licence text with it. The name and the logo of Tarek Sharbo are
+not part of this licence: please do not use them for your own version.
+
+The parts it uses have their own licences. See **Help → Licences** or `vipprofiler/assets/LICENSES.txt`. If you give the program to other people, keep that
 file with it (it is inside the `.exe`) and offer this source package too: the LGPL licence of Qt asks for it.
 
 Not affiliated with Nordic Semiconductor, Saleae, Arduino, STMicroelectronics or Espressif. Names are used only to

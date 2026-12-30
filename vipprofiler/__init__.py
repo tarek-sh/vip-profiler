@@ -1,2 +1,6 @@
-"""VIP Profiler: voltage, current and power logger."""
-__version__ = "1.4"
+"""VIP Profiler: voltage, current and power logger. Made by Tarek Sharbo, MIT licence."""
+__version__ = "1.4.1"
+AUTHOR = "Tarek Sharbo"
+AUTHOR_URL = "https://github.com/tarek-sh"
+WEBSITE = "https://tarek-sh.github.io/vip-profiler/"
+SOURCE = "https://github.com/tarek-sh/vip-profiler"

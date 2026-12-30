@@ -11,7 +11,7 @@ from PySide6.QtWidgets import (QComboBox, QFrame, QHBoxLayout, QLabel, QPushButt
 
 from . import fmt
 from . import theme as T
-from .widgets import discard, guard_wheel
+from .widgets import author_logo, discard, guard_wheel
 
 LABEL_W = 150     # lane label column
 AXIS_W = 62       # value axis column
@@ -683,6 +683,15 @@ class PlotArea(QWidget):
         self.rvb.sigSelect.connect(self._select)
         self.ruler.scene().sigMouseMoved.connect(lambda p: self._hover(self.rvb, p))
 
+        self.credit = QWidget(self)              # who made it: only on the empty start screen
+        cl = QVBoxLayout(self.credit)
+        cl.setContentsMargins(0, 0, 0, 0)
+        cl.setSpacing(8)
+        by = QLabel("Created by")
+        by.setStyleSheet(f"color: {T.MUTED};")
+        cl.addWidget(by, 0, Qt.AlignHCenter)
+        cl.addWidget(author_logo(170), 0, Qt.AlignHCenter)
+        self.credit.hide()
         self.hint = PlotHint(self, self.split)
         self.hint.action.connect(self.hintAction)
         guard_wheel(self)
@@ -787,9 +796,20 @@ class PlotArea(QWidget):
     def resizeEvent(self, e):
         super().resizeEvent(e)
         QTimer.singleShot(0, self.hint.place)
+        QTimer.singleShot(0, lambda: self._show_credit(not self.channels and not self.has_device))
+
+    def _show_credit(self, on):
+        c = self.credit
+        if on:
+            c.adjustSize()
+            m = self.split.mapTo(self, self.split.rect().center())
+            c.move(m.x() + (LABEL_W + AXIS_W - c.width()) // 2,
+                   self.split.mapTo(self, self.split.rect().bottomLeft()).y() - c.height() - 28)
+        c.setVisible(on and self.split.height() > 260)
 
     def _update_hint(self, empty_view=False):
         """Say why the plot is empty, and offer the button that helps."""
+        self._show_credit(not self.channels and not self.has_device)
         st = self.store
         if not self.channels:
             if self.has_device:

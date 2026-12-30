@@ -6,7 +6,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.abspath(SPECPATH))
 sys.path.insert(0, ROOT)
-from vipprofiler import __version__ as VERSION
+from vipprofiler import AUTHOR, __version__ as VERSION
 
 import qtawesome
 from PyInstaller.utils.win32.versioninfo import (FixedFileInfo, StringFileInfo, StringStruct, StringTable,
@@ -17,6 +17,8 @@ exe_name = f"VIP_Profiler_{VERSION}_Portable"
 version_info = VSVersionInfo(
     ffi=FixedFileInfo(filevers=nums, prodvers=nums, mask=0x3F, flags=0, OS=0x40004, fileType=1, subtype=0),
     kids=[StringFileInfo([StringTable("040904B0", [
+              StringStruct("CompanyName", AUTHOR),
+              StringStruct("LegalCopyright", f"Copyright (c) 2026 {AUTHOR}. MIT licence."),
               StringStruct("FileDescription", "VIP Profiler - voltage, current and power logger"),
               StringStruct("ProductName", "VIP Profiler"),
               StringStruct("InternalName", "VIP Profiler"),
@@ -26,7 +28,7 @@ version_info = VSVersionInfo(
           VarFileInfo([VarStruct("Translation", [1033, 1200])])])
 
 fonts = os.path.join(os.path.dirname(qtawesome.__file__), "fonts")
-datas = [(os.path.join(ROOT, "vipprofiler", "assets", f), "vipprofiler/assets") for f in ("icon.ico", "LICENSES.txt")]
+datas = [(os.path.join(ROOT, "vipprofiler", "assets", f), "vipprofiler/assets") for f in ("icon.ico", "LICENSES.txt", "author_logo.png")]
 datas += [(os.path.join(fonts, f), "qtawesome/fonts") for f in os.listdir(fonts) if f.startswith("phosphor")]
 
 a = Analysis(

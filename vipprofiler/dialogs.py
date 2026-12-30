@@ -1,5 +1,6 @@
 """Dialogs: channel settings, export, recovery, help."""
 import os
+import sys
 import time
 
 from PySide6.QtCore import Qt
@@ -9,9 +10,11 @@ from PySide6.QtWidgets import (QCheckBox, QColorDialog, QComboBox, QDialog, QDia
                                QLabel, QLineEdit, QMessageBox, QPushButton, QTreeWidget, QTreeWidgetItem,
                                QVBoxLayout, QWidget)
 
+from . import AUTHOR, AUTHOR_URL, SOURCE, WEBSITE, __version__ as VERSION
 from . import fmt
 from . import theme as T
-from .widgets import Segmented, icon, muted
+from .store import APP
+from .widgets import Segmented, author_logo, icon, muted
 
 UNITS = ["V", "A", "W", "°C", "Ω", "%", "lx", "W/m²", ""]
 
@@ -385,6 +388,44 @@ class HelpDialog(QDialog):
         l.setTextFormat(Qt.RichText)
         l.setWordWrap(True)
         v.addWidget(l)
+        b = QDialogButtonBox(QDialogButtonBox.Close)
+        b.rejected.connect(self.reject)
+        v.addWidget(b)
+
+
+class AboutDialog(QDialog):
+    def __init__(self, parent):
+        super().__init__(parent)
+        self.setWindowTitle(f"About {APP}")
+        self.setMinimumWidth(460)
+        v = QVBoxLayout(self)
+        v.setContentsMargins(26, 22, 26, 18)
+        v.setSpacing(0)
+
+        def line(html, style="", gap=0):
+            lab = QLabel(html)
+            lab.setTextFormat(Qt.RichText)
+            lab.setOpenExternalLinks(True)
+            lab.setStyleSheet(style)
+            v.addWidget(lab)
+            v.addSpacing(gap)
+            return lab
+
+        def link(url):
+            return f'<a style="color:{T.ACCENT_HI}; text-decoration:none" href="{url}">' \
+                   f'{url.split("//")[1].rstrip("/")}</a>'
+        line(f"{APP} {VERSION}", f"font-size: 14pt; font-weight: 600; color: {T.TEXT_HI};", 4)
+        line("Voltage, current and power logger", f"color: {T.MUTED};", 22)
+        line("Created by", f"color: {T.MUTED};", 8)
+        self.logo = author_logo(200)
+        v.addWidget(self.logo)
+        v.addSpacing(8)
+        line(link(AUTHOR_URL), "", 20)
+        line(f"Website&nbsp;&nbsp;{link(WEBSITE)}", "", 4)
+        line(f"Source code&nbsp;&nbsp;{link(SOURCE)}", "", 20)
+        line(f"Free and open source, MIT licence. © 2026 {AUTHOR}", "", 4)
+        line(f"Python {sys.version.split()[0]}, PySide6, pyqtgraph, pyserial, QtAwesome (Phosphor icons)",
+             f"color: {T.MUTED}; font-size: 8.5pt;", 14)
         b = QDialogButtonBox(QDialogButtonBox.Close)
         b.rejected.connect(self.reject)
         v.addWidget(b)

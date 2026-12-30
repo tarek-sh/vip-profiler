@@ -1,4 +1,4 @@
-/** Based on Landwind (MIT, Themesberg). Colours and font: the brand of Tarek Sharbo. */
+/** Colours and font: the brand of Tarek Sharbo. */
 module.exports = {
   content: ["../docs/index.html"],
   theme: { extend: {

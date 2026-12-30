@@ -184,10 +184,6 @@ continues after a restart. Recordings from before the restart: File → Recover 
 - New: continue in the same session, or start a new one
 - New: short tour at the first start
 
-## Built with
-
-Python · PySide6 (Qt, LGPL) · pyqtgraph (MIT) · pyserial (BSD) · QtAwesome with Phosphor icons (MIT) · NumPy (BSD)
-
 ## Tests
 
 `tests/run_all.sh` runs all automatic tests (storage, drawing stability, acquisition, reliability, speed,

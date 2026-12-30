@@ -5,10 +5,6 @@ Free and open source. For Arduino, ESP32, STM32 or any board on a COM port.
 
 Created by [Tarek Sharbo](https://github.com/tarek-sh)
 
-![Five days of a solar panel in VIP Profiler (simulated data)](docs/screenshot.png)
-
-*Five days of a solar panel. The data in the pictures is simulated.*
-
 ## What do you want to do?
 
 | I want to… | Click here |
@@ -21,6 +17,10 @@ Created by [Tarek Sharbo](https://github.com/tarek-sh)
 
 "Portable" means: no installation. You extract the zip file and open the program.
 You do **not** need the files "Source code (zip)" and "Source code (tar.gz)". They are for programmers.
+
+![Five days of a solar panel in VIP Profiler (simulated data)](docs/screenshot.png)
+
+*Five days of a solar panel. The data in the pictures is simulated.*
 
 ## Start the program
 
